@@ -1,0 +1,9 @@
+transaction_id,date,description,amount,type,category
+1,2026-12-01,Grocery Store,85.50,Expense,Food
+2,2026-12-02,Monthly Salary,2500.00,Income,Salary
+3,2026-12-03,Gas Station,45.00,Expense,Transportation
+4,2026-12-04,Netflix Subscription,15.99,Expense,Entertainment
+5,2026-12-05,Restaurant,32.50,Expense,Food
+6,2026-12-06,Electricity Bill,90.00,Expense,Bills
+7,2026-12-07,Freelance Payment,350.00,Income,Other
+8,2026-12-08,Shopping Mall,120.00,Expense,Shopping
