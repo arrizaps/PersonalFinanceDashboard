@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 import sqlite3
 import plotly.express as px
+import os
 
 # ==========================================
 # 1. PAGE CONFIGURATION
@@ -20,13 +21,16 @@ st.caption("Track and analyze your financial transactions.")
 # 2. LOAD DATABASE
 # ==========================================
 
+if not os.path.exists("finance.db"):
+    df = pd.read_csv("transactions.csv")
+    df["date"] = pd.to_datetime(df["date"])
+
+    connection = sqlite3.connect("finance.db")
+    df.to_sql("transactions", connection, if_exists="replace", index=False)
+    connection.close()
+
 connection = sqlite3.connect("finance.db")
-
-transactions = pd.read_sql_query(
-    "SELECT * FROM transactions",
-    connection
-)
-
+transactions = pd.read_sql_query("SELECT * FROM transactions", connection)
 connection.close()
 
 transactions["date"] = pd.to_datetime(
